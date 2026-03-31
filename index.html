@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ta'em Bakery Super App</title>
+    <style>
+        :root { --brown: #4e342e; --orange: #fb8c00; --gold: #ffd700; --bg: #fdfaf7; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: var(--bg); padding-bottom: 80px; }
+        
+        /* Language & Header */
+        .top-nav { background: #333; color: white; padding: 10px 15px; display: flex; justify-content: flex-end; font-size: 12px; }
+        header { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800'); background-size: cover; color: white; padding: 50px 20px; text-align: center; border-radius: 0 0 30px 30px; }
+
+        /* Loyalty Card */
+        .vip-card { background: white; margin: -30px 20px 20px; padding: 20px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); display: flex; justify-content: space-around; text-align: center; border-bottom: 5px solid var(--gold); }
+        .stat-box h4 { margin: 0; font-size: 11px; color: #888; }
+        .stat-box p { margin: 5px 0 0; font-weight: bold; color: var(--brown); font-size: 16px; }
+
+        /* Order Form */
+        .form-section { background: white; margin: 20px; padding: 20px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #eee; border-radius: 12px; background: #f9f9f9; box-sizing: border-box; }
+        .btn-order { background: #25d366; color: white; border: none; padding: 15px; width: 100%; border-radius: 12px; font-weight: bold; font-size: 16px; cursor: pointer; }
+
+        /* Menu Grid */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 15px 20px; }
+        .card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: center; }
+        .card img { width: 100%; height: 120px; object-fit: cover; }
+        .price { color: var(--orange); font-weight: bold; margin-bottom: 10px; }
+
+        /* Bottom Nav */
+        nav { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 15px 0; border-top: 1px solid #eee; box-shadow: 0 -5px 15px rgba(0,0,0,0.05); }
+        .nav-item { text-decoration: none; color: #aaa; font-size: 11px; text-align: center; }
+        .nav-item.active { color: var(--orange); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="top-nav">
+    <span onclick="setLang('am')" style="cursor:pointer; margin-right:15px; color:var(--gold);">አማርኛ</span>
+    <span onclick="setLang('en')" style="cursor:pointer; color:var(--gold);">English</span>
+</div>
+
+<header>
+    <h1 id="app-title">ጣዕም (Ta'em)</h1>
+    <p id="app-sub">ጥራት እና ጣዕም መለያችን ነው</p>
+</header>
+
+<div class="vip-card">
+    <div class="stat-box"><h4 id="s-level">ደረጃ</h4><p>⭐ Gold</p></div>
+    <div class="stat-box"><h4 id="s-coins">ነጥቦች</h4><p>🪙 640</p></div>
+    <div class="stat-box"><h4 id="s-gift">ስጦታ</h4><p>🎁 3</p></div>
+</div>
+
+<div class="form-section">
+    <h3 id="f-title" style="margin-top:0; color:var(--orange);">🛵 ፈጣን ዲሊቨሪ ማዘዣ</h3>
+    <input type="text" id="name" placeholder="ስም (Your Name)">
+    <input type="text" id="loc" placeholder="አድራሻ (Delivery Address)">
+    <select id="food">
+        <option value="Special Bread">ልዩ ዳቦ (Special Bread)</option>
+        <option value="Birthday Cake">ኬክ (Cake)</option>
+        <option value="Pizza">ፒዛ (Pizza)</option>
+    </select>
+    <button class="btn-order" onclick="sendOrder()">አሁኑኑ እዘዝ (Order Now)</button>
+</div>
+
+<div style="padding: 0 20px;"><h3 id="m-title">🥐 የዛሬ ምርጥ ሜኑ</h3></div>
+<div class="grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400"><h3 id="m1-name">ልዩ የቤት ዳቦ</h3><div class="price">75 ETB</div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400"><h3 id="m2-name">ቸኮሌት ኬክ</h3><div class="price">150 ETB</div></div>
+</div>
+
+<nav>
+    <a href="#" class="nav-item active">🏠<br><span id="n-home">መነሻ</span></a>
+    <a href="#" class="nav-item">🪙<br><span id="n-pts">ነጥቦች</span></a>
+    <a href="https://maps.google.com" class="nav-item">📍<br><span id="n-map">ካርታ</span></a>
+    <a href="tel:+251911000000" class="nav-item">📞<br><span id="n-call">ደውል</span></a>
+</nav>
+
+<script>
+    function setLang(l) {
+        const t = {
+            am: { title: "ጣዕም (Ta'em)", sub: "ጥራት እና ጣዕም መለያችን ነው", level: "ደረጃ", coins: "ነጥቦች", gift: "ስጦታ", f: "🛵 ፈጣን ዲሊቨሪ ማዘዣ", m: "🥐 የዛሬ ምርጥ ሜኑ", nh: "መነሻ", np: "ነጥቦች", nm: "ካርታ", nc: "ደውል" },
+            en: { title: "Ta'em Bakery", sub: "Quality & Taste is our Identity", level: "Level", coins: "Points", gift: "Gift", f: "🛵 Fast Delivery Order", m: "🥐 Today's Best Menu", nh: "Home", np: "Points", nm: "Map", nc: "Call" }
+        };
+        const s = t[l];
+        document.getElementById('app-title').innerText = s.title;
+        document.getElementById('app-sub').innerText = s.sub;
+        document.getElementById('s-level').innerText = s.level;
+        document.getElementById('s-coins').innerText = s.coins;
+        document.getElementById('s-gift').innerText = s.gift;
+        document.getElementById('f-title').innerText = s.f;
+        document.getElementById('m-title').innerText = s.m;
+        document.getElementById('n-home').innerText = s.nh;
+        document.getElementById('n-pts').innerText = s.np;
+        document.getElementById('n-map').innerText = s.nm;
+        document.getElementById('n-call').innerText = s.nc;
+    }
+
+    function sendOrder() {
+        const n = document.getElementById('name').value;
+        const l = document.getElementById('loc').value;
+        const f = document.getElementById('food').value;
+        if(!n || !l) return alert("እባክዎ ስም እና አድራሻ ያስገቡ!");
+        window.location.href = `https://wa.me/251911000000?text=አዲስ ትዕዛዝ ከጣዕም አፕ:%0Aስም: ${n}%0Aአድራሻ: ${l}%0Aምግብ: ${f}`;
+    }
+</script>
+</body>
+</html>
